@@ -1,4 +1,11 @@
 <?php
+/**
+ * usuarios_excluir.php
+ *
+ * Recebe o id e o token CSRF por POST, marca o usuário como Baixa, grava a auditoria e redireciona para usuarios.php. Exige login.
+ *
+ * @author Pedro Henrique Sales de Lima
+ */
 require 'includes/conexao.php';
 require 'includes/funcoes.php';
 

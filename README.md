@@ -50,7 +50,7 @@ Projeto_HTML_ETEPD/
 ├── usuarios.php, usuarios_excluir.php
 ├── dashboard.php, contato.php, sobre.php
 ├── config/
-│   └── banco.exemplo.php        modelo da configuração do banco (o banco.php não vai para o Git)
+│   └── banco.php                dados de acesso ao banco (senha vazia, como no XAMPP)
 ├── includes/
 │   ├── conexao.php              conexão PDO com o banco
 │   ├── funcoes.php              e(), auditoria e token CSRF
@@ -63,8 +63,17 @@ Projeto_HTML_ETEPD/
 │   ├── img/                     capas, ícones e imagens
 │   └── sql/
 │       ├── loja.sql             cria o banco pedro_pages com tabelas e dados de exemplo
-│       └── consultas.txt       consultas SQL de apoio
-├── organogramas/                organograma das páginas e pastas
+│       └── consultas.txt        consultas SQL de apoio
+├── docs/
+│   ├── requisitos.md            RF, RNF, RN e histórias de usuário
+│   ├── banco-de-dados.md        dicionário de dados
+│   ├── der.md, der.png          DER em Mermaid e em imagem
+│   ├── telas-e-fluxos.md        mapa de telas e fluxos
+│   ├── instalacao.md            guia de instalação
+│   ├── manual-usuario.md        manual do usuário
+│   ├── relatorio-sprint01.md    testes do Sprint 01
+│   ├── telas/                   15 prints das telas
+│   └── organogramas/            organograma das páginas e pastas
 └── README.md                    este arquivo
 ```
 
@@ -87,9 +96,8 @@ O banco se chama `pedro_pages`. O script `assets/sql/loja.sql` apaga o banco, se
 2. Copie a pasta `Projeto_HTML_ETEPD` para `C:\xampp\htdocs\`.
 3. Acesse `http://localhost/phpmyadmin`, clique em **Importar**, escolha `assets/sql/loja.sql` e clique em **Executar**.
    Esse arquivo apaga e recria o banco `pedro_pages`. Use apenas em ambiente de estudo.
-4. Dentro da pasta `config`, copie `banco.exemplo.php` e dê à cópia o nome `banco.php`.
-5. Abra `config/banco.php` e confira `host`, `banco`, `usuario` e `senha` (no XAMPP, a senha costuma ser vazia).
-6. Acesse `http://localhost/Projeto_HTML_ETEPD/`.
+4. Abra `config/banco.php`, que já está no projeto, e confira `host`, `banco`, `usuario` e `senha` (no XAMPP, a senha costuma ser vazia).
+5. Acesse `http://localhost/Projeto_HTML_ETEPD/`.
 
 ## Regras de negócio
 
@@ -110,7 +118,6 @@ O banco se chama `pedro_pages`. O script `assets/sql/loja.sql` apaga o banco, se
 - As consultas ao banco usam *prepared statements* do PDO, o que evita injeção de SQL.
 - O texto mostrado na tela passa pela função `e()`, que usa `htmlspecialchars()`.
 - A baixa de usuário aceita apenas o método POST e exige um token CSRF, que é conferido antes de qualquer alteração.
-- A senha do banco fica em `config/banco.php`, que não vai para o Git.
 - Os erros de conexão com o banco são gravados no log do PHP. Para a pessoa, aparece só a mensagem *Sistema temporariamente indisponível*.
 
 ## Fluxos principais
@@ -141,6 +148,25 @@ Não há testes automatizados. Para conferir o sistema depois de instalar:
 - O CPF não passa pela conferência dos dígitos verificadores.
 - A busca de usuários não trata os caracteres `%` e `_` como texto comum. Buscar `%` lista todos os usuários ativos.
 - O perfil do usuário ainda não limita o que cada pessoa pode fazer no sistema.
+
+## Padrão de commits
+
+As mensagens seguem o formato `tipo: descrição`, no imperativo:
+
+- `feat:` nova funcionalidade, como `feat: adiciona exclusão lógica de usuário`.
+- `fix:` correção de erro, como `fix: impede login de usuário com baixa`.
+- `docs:` só documentação, como `docs: adiciona dicionário da tabela produtos`.
+- `style:` mudança visual, sem mudar a lógica.
+- `refactor:` reorganização do código, sem mudar o comportamento.
+
+## Documentação
+
+- [Requisitos e regras de negócio](docs/requisitos.md)
+- [Banco de dados](docs/banco-de-dados.md) e [DER](docs/der.md)
+- [Telas e fluxos](docs/telas-e-fluxos.md)
+- [Guia de instalação](docs/instalacao.md)
+- [Manual do usuário](docs/manual-usuario.md)
+- [Histórico de versões](CHANGELOG.md)
 
 ## Objetivo do projeto
 

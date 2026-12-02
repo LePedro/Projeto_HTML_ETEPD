@@ -1,4 +1,11 @@
 <?php
+/**
+ * cadastro.php
+ *
+ * Mostra o formulário de cadastro. No POST, valida os campos, grava o usuário e registra a auditoria. Em caso de sucesso, redireciona para login.php.
+ *
+ * @author Pedro Henrique Sales de Lima
+ */
 require 'includes/conexao.php';
 require 'includes/funcoes.php';
 

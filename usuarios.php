@@ -1,4 +1,11 @@
 <?php
+/**
+ * usuarios.php
+ *
+ * Lista os usuários com status Ativo, com setor e perfil, e permite buscar por nome ou e-mail. Exige login.
+ *
+ * @author Pedro Henrique Sales de Lima
+ */
 require 'includes/conexao.php';
 require 'includes/funcoes.php';
 

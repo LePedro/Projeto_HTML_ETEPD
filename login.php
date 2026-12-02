@@ -1,4 +1,11 @@
 <?php
+/**
+ * login.php
+ *
+ * Mostra o formulário de login. No POST, confere e-mail e senha e abre a sessão de um usuário com status Ativo. Em caso de sucesso, redireciona para dashboard.php.
+ *
+ * @author Pedro Henrique Sales de Lima
+ */
 require 'includes/conexao.php';
 require 'includes/funcoes.php';
 

@@ -1,0 +1,97 @@
+ORGANOGRAMA DO PROJETO — PEDRO PAGES
+====================================
+
+PEDRO PAGES
+|
++-- 1. PÁGINAS HTML (PHP)
+|   |
+|   +-- index.php ............ Página inicial; atalhos para o catálogo
+|   +-- livros.php ........... Catálogo de livros (lido do banco); botão "Adicionar ao carrinho"
+|   +-- quadrinhos.php ....... Catálogo de quadrinhos (lido do banco); botão "Adicionar ao carrinho"
+|   +-- carrinho.php ......... Lista os itens do carrinho e calcula o total
+|   +-- cadastro.php ......... Formulário de cadastro com validação por campo
+|   +-- login.php ............ Formulário de login; abre a sessão e leva ao dashboard
+|   +-- logout.php ........... Encerra a sessão e volta à página inicial
+|   +-- dashboard.php ........ Dados do usuário logado e total da coleção (lidos do banco)
+|   +-- usuarios.php ......... Lista, busca e botão Excluir (dar baixa) para usuários ativos
+|   +-- usuarios_excluir.php . Recebe o pedido de baixa por POST, confere o token e grava a auditoria
+|   +-- contato.php .......... Formulário e informações de contato
+|   +-- sobre.php ............ Descrição e objetivo do projeto
+|
++-- 2. ARQUIVOS DE APOIO (PHP)
+|   |
+|   +-- includes/
+|   |   +-- conexao.php ...... Conexão PDO com o banco (usa config/banco.php)
+|   |   +-- funcoes.php ...... e(), auditoria e token CSRF
+|   |   +-- header.php ....... Menu e início de todas as páginas
+|   |   +-- footer.php ....... Fim de todas as páginas
+|   |   +-- produtos.php ..... Consulta dos produtos por categoria (usada por livros e quadrinhos)
+|   |
+|   +-- config/
+|       +-- banco.php ....... Dados de acesso ao banco (senha vazia, como no XAMPP)
+|
++-- 3. RECURSOS COMPARTILHADOS
+|   |
+|   +-- assets/
+|       +-- css/
+|       |   +-- style.css ..... Estilos visuais e layout
+|       +-- js/
+|       |   +-- script.js ..... Carrinho (salva no localStorage do navegador)
+|       |   +-- usuarios.js ... Máscara de CPF e janela de confirmação da baixa
+|       +-- img/
+|           +-- icone.png, placeholder.jpg, icon-livro.png, icon-hq.png
+|           +-- capas de livros e quadrinhos
+|
++-- 4. BANCO DE DADOS (MySQL / MariaDB)
+|   |
+|   +-- assets/sql/loja.sql (cria o banco pedro_pages)
+|       +-- setores ............ Setores que o usuário escolhe no cadastro
+|       +-- perfis ............. Perfis que o usuário escolhe no cadastro
+|       +-- usuario ............ Contas de usuários (status Ativo ou Baixa)
+|       +-- auditoria_usuarios . Registro de cadastros e baixas
+|       +-- produtos ........... Livros e quadrinhos do catálogo
+|       +-- funcionarios ....... Ainda não usada pelas telas
+|       +-- fornecedor ......... Ainda não usada pelas telas
+|       +-- pedidos ............ Ainda não usada pelas telas
+|       +-- cupom .............. Ainda não usada pelas telas
+|   +-- assets/sql/consultas.txt  Consultas SQL de apoio
+|
++-- 5. NAVEGAÇÃO PRINCIPAL (MENU)
+|   |
+|   +-- Home (index.php)
+|   +-- Coleção
+|   |   +-- Livros (livros.php)
+|   |   +-- Quadrinhos (quadrinhos.php)
+|   +-- Dashboard (dashboard.php)
+|   +-- Usuários (usuarios.php)
+|   +-- Contato (contato.php)
+|   +-- Sobre (sobre.php)
+|   +-- Carrinho (carrinho.php)
+|   +-- Cadastro (cadastro.php)
+|   +-- Login (login.php)
+|   +-- Sair (logout.php)
+|
++-- 6. FLUXO DO CARRINHO
+|   |
+|   +-- livros.php / quadrinhos.php
+|   |       |
+|   |       +-- botão "Adicionar ao carrinho"
+|   |               |
+|   |               v
+|   +-- assets/js/script.js
+|   |       +-- salva os itens no localStorage do navegador
+|   |       +-- recupera os itens e calcula o total
+|   |               |
+|   |               v
+|   +-- carrinho.php
+|           +-- mostra os produtos e o total da compra
+|
++-- 7. FLUXO DE BAIXA DE USUÁRIO
+    |
+    +-- usuarios.php (botão Excluir abre a janela de confirmação)
+    |       |
+    |       +-- Confirmar: envia POST com id e token
+    |               |
+    |               v
+    +-- usuarios_excluir.php
+            +-- confere o token, muda o status para Baixa e grava a auditoria
